@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phishing Awareness Training | CodeAlpha Task 2</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #0b1220;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0b1220, #172554);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 1.25rem;
+      text-align: center;
+    }
+
+    header h1 { font-size: 2rem; margin-bottom: 0.4rem; }
+    header p { color: var(--muted); font-size: 1.05rem; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+    }
+
+    nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    h2 {
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      font-size: 1.35rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    .card h3 { font-size: 1.02rem; margin-bottom: 0.35rem; }
+    .card p, li { color: var(--muted); font-size: 0.95rem; }
+    ul { padding-left: 1.25rem; }
+    li { margin-bottom: 0.4rem; }
+
+    .example-box {
+      border-left: 4px solid var(--warn);
+      background: var(--surface-alt);
+      padding: 1rem;
+      border-radius: 0 8px 8px 0;
+      margin-top: 0.75rem;
+    }
+
+    .example-box code {
+      color: #fde68a;
+      word-break: break-all;
+    }
+
+    .question {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+
+    .question label {
+      display: block;
+      margin: 0.35rem 0;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    button {
+      margin-top: 1rem;
+      background: var(--accent-dark);
+      color: #fff;
+      border: none;
+      padding: 0.7rem 1.3rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--accent); color: #0f172a; font-weight: 600; }
+
+    #quiz-result {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      display: none;
+      font-weight: 600;
+    }
+
+    .pass { background: rgba(34, 197, 94, 0.15); border: 1px solid var(--ok); color: #86efac; }
+    .retry { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--bad); color: #fca5a5; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Phishing Awareness Training</h1>
+    <p>Think Before You Click – Stay Safe Online!</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#types">Phishing Types</a>
+    <a href="#signs">Warning Signs</a>
+    <a href="#social">Social Engineering</a>
+    <a href="#tips">Safety Tips</a>
+    <a href="#examples">Examples</a>
+    <a href="#quiz">Quiz</a>
+  </nav>
+
+  <main>
+    <section id="home">
+      <h2>Welcome to Phishing Awareness Training</h2>
+      <p>
+        Phishing is one of the most common cyber threats. Attackers impersonate trusted people,
+        banks, employers, or services to steal credentials, money, or sensitive data.
+      </p>
+    </section>
+
+    <section id="types">
+      <h2>Phishing Types</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Email Phishing</h3>
+          <p>Bulk deceptive emails claiming account suspension, invoices, or urgent resets.</p>
+        </div>
+        <div class="card">
+          <h3>Spear Phishing</h3>
+          <p>Targeted lures customized using a specific person's role, company, or contacts.</p>
+        </div>
+        <div class="card">
+          <h3>Smishing &amp; Vishing</h3>
+          <p>Fraudulent SMS texts (smishing) or spoofed voice calls (vishing) pushing OTPs or links.</p>
+        </div>
+        <div class="card">
+          <h3>Clone &amp; Typosquatting</h3>
+          <p>Lookalike login pages hosted on misspelled domains (e.g., <code>micros0ft-login.com</code>).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="signs">
+      <h2>Warning Signs</h2>
+      <ul>
+        <li>Sender address mismatches the claimed organization or uses free/unfamiliar domains.</li>
+        <li>Artificial urgency or threats ("Account locked in 2 hours", "Immediate legal action").</li>
+        <li>Generic greetings when a service normally uses your name, or unexpected attachments.</li>
+        <li>URLs that redirect or hide the real destination behind shortened links.</li>
+      </ul>
+    </section>
+
+    <section id="social">
+      <h2>Social Engineering Tactics</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Authority</h3>
+          <p>Impersonating IT admins, executives, or law enforcement to bypass skepticism.</p>
+        </div>
+        <div class="card">
+          <h3>Scarcity &amp; Urgency</h3>
+          <p>Pressuring quick clicks before you verify through an official channel.</p>
+        </div>
+        <div class="card">
+          <h3>Pretexting</h3>
+          <p>Fabricating a believable scenario—like a delivery issue or HR policy update.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tips">
+      <h2>Safety Tips</h2>
+      <ul>
+        <li>Verify requests out-of-band using bookmarked sites or official phone numbers.</li>
+        <li>Enable phishing-resistant Multi-Factor Authentication (MFA) or passkeys.</li>
+        <li>Inspect full URLs and avoid entering credentials from email links.</li>
+        <li>Report suspicious messages to your security team or email provider.</li>
+      </ul>
+    </section>
+
+    <section id="examples">
+      <h2>Real-World Examples</h2>
+      <div class="example-box">
+        <strong>Fake Password Reset Email:</strong>
+        <p>From: <code>support@amaz0n-security-help.example</code></p>
+        <p>Link preview: <code>http://login-verify-session.example/auth</code> -> Red flag: misspelled brand and non-HTTPS login.</p>
+      </div>
+      <div class="example-box">
+        <strong>Invoice Attachment Lure:</strong>
+        <p>Subject: <code>OVERDUE_INVOICE_8841.html</code> -> Red flag: HTML/script attachments mimicking PDFs to harvest passwords.</p>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <h2>Interactive Quiz</h2>
+      <form id="quiz-form">
+        <div class="question">
+          <p><strong>1. You get an SMS saying your bank card is frozen with a link to "verify now." What should you do?</strong></p>
+          <label><input type="radio" name="q1" value="a" /> Click the link and enter your PIN</label>
+          <label><input type="radio" name="q1" value="b" /> Open the official banking app or call the number on your card</label>
+          <label><input type="radio" name="q1" value="c" /> Reply with your card number to confirm</label>
+        </div>
+
+        <div class="question">
+          <p><strong>2. Which domain is most likely a typosquatting attempt targeting example.com?</strong></p>
+          <label><input type="radio" name="q2" value="a" /> account.example.com</label>
+          <label><input type="radio" name="q2" value="b" /> examp1e-
